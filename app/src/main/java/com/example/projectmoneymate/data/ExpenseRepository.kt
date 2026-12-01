@@ -38,6 +38,8 @@ object ExpenseRepository {
 
     fun getById(id: Int): Expense? = expenses.value.find { it.id == id }
 
+    suspend fun getAllExpenses(): List<Expense> = dao.getAllOnce().map { it.toExpense() }
+
     fun add(title: String, amount: Double, category: Category, note: String) {
         scope.launch {
             dao.insert(
@@ -52,10 +54,13 @@ object ExpenseRepository {
         }
     }
 
+    suspend fun addAll(expenses: List<Expense>) {
+        dao.insertAll(expenses.map { it.toEntity().copy(id = 0) })
+    }
+
     fun update(expense: Expense) {
         scope.launch { dao.update(expense.toEntity()) }
     }
-
 
     fun delete(id: Int) {
         scope.launch { dao.deleteById(id) }
