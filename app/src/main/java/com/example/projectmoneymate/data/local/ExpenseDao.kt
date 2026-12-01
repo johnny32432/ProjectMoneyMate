@@ -18,6 +18,9 @@ interface ExpenseDao {
     @Query("SELECT COUNT(*) FROM expenses")
     suspend fun count(): Int
 
+    @Query("SELECT * FROM expenses ORDER BY date DESC")
+    suspend fun getAllOnce(): List<ExpenseEntity>
+
     @Insert
     suspend fun insert(expense: ExpenseEntity): Long
 
