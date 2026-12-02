@@ -1,0 +1,7 @@
+title,amount,category,date,note
+Breakfast,1500,FOOD,2026-11-25 09:15,Bakery
+Metro card,3000,TRANSPORT,2026-11-25 18:40,
+"Books, notebooks",8500,SHOPPING,2026-11-26 12:00,For university
+Electricity,6200,BILLS,2026-11-26 20:10,November
+Concert,15000,FUN,2026-11-27 19:00,"With friends"
+Broken line,abc,FOOD,2026-11-27 10:00,This row will be skipped
